@@ -8,9 +8,28 @@ section .data
     second_number dq 8                    ; 8 byte
     signed_number dq -37                  ; 8 byte
 section .bss
+    stored_byte    resq 1      ; copy of byte_value
+    stored_word    resq 1      ; copy of word_value
+    stored_dword   resq 1      ; copy of dword_value
+    stored_qword   resq 1      ; copy of qword_value
+    stored_first   resq 1      ; copy of first_number
+    stored_second  resq 1      ; copy of second_number
 section .text
 global main
 main:
-    ;write your code here
+    ;task 1 Load values into registers
+    movzx rax, byte [byte_value]   ; need to use movzx to use zero ext
+    movzx rbx, word [word_value]   ; need to use movzx to use zero ext
+    mov   ecx, [dword_value]       ; extends zero itself
+    mov   rdx, [qword_value]       ; no need to place zero, full bytes
+    mov   rsi, [first_number]      ; 125
+    mov   rdi, [second_number]     ; 8
+    ;task 2  Store and inspect values
+    mov [stored_byte],   rax
+    mov [stored_word],   rbx
+    mov [stored_dword],  rcx
+    mov [stored_qword],  rdx
+    mov [stored_first],  rsi
+    mov [stored_second], rdi
     xor rax, rax
     ret
