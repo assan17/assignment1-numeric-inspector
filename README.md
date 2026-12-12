@@ -99,12 +99,12 @@ The hardest part for me was to understand how the division works. In C++ I just 
 Answers to the questions:
 
 1. Binary, decimal and hexadecimal are three ways to write the same number, with base 2, 10 and 16. Decimal uses digits 0-9 and is what people use. Binary uses only 0 and 1, Hex uses 0-9 and A-F (A = 10 … F = 15).
-2. To get binary, divide by 2 and read the remainders from bottom to top: 42 / 2 = 21, remainder 0. 21 / 2 = 10, remainder 1. 10 / 2 = 5, remainder 0. 5 / 2 = 2, remainder 1. 2 / 2 = 1, remainder 0. 1 / 2 = 0, remainder 1. Reading from the bottom gives 101010, it is 0010 1010 as a full byte. To get hex, split the bits into groups of 4: 0010 = 2 and 1010 = A, so 42 = 0x2A.
+2. To get binary, divide by 2 and read the remainders from bottom to top: 42 / 2 = 21, remainder 0. 21 / 2 = 10, remainder 1. 10 / 2 = 5, remainder 0. 5 / 2 = 2, remainder 1. 2 / 2 = 1, remainder 0. 1 / 2 = 0, remainder 1. Reading from the bottom gives 101010, it is 0010 1010 as a full byte. To get hex, split the bits into groups of 4: 0010 = 2 and 1010 = A, so 42 = 0x2A
 3. ⁠A byte is 8 bits (db), a word is 16 bits (dw), a doubleword is 32 bits (dd) and a quadword is 64 bits (dq).
-4. ⁠Unsigned numbers can only be 0 or positive, and all bits are used for the value. With 64 bits the range is 0 to 2^64 - 1. Signed numbers can also be negative, the highest bit shows the sign (1 means negative), and the 64-bit range is -2^63 to 2^63 - 1.
+4. ⁠Unsigned numbers can only be 0 or positive, and all bits are used for the value. With 64 bits the range is 0 to 2^64 - 1. Signed numbers can also be negative, the highest bit shows the sign (1 means negative), and the 64-bit range is -2^63 to 2^63 - 1
 5. ⁠In two's complement flip all the bits and add 1. For example, 3 is 0011, after flipping the bits it is 1100, after adding one is 1101. 1101 is -3 in two’s complement.
-6. ⁠Little-endian means the lowest byte is stored at the lowest address, so 0x1234 is stored as 34 12. It is used because the low part of a number is then always at its start address, whatever size we read.
+6. Little-endian means the lowest byte is stored at the lowest address, so 0x1234 is stored as 34 12. It is used because the low part of a number is then always at its start address, whatever size we read
 7. ⁠A register is inside the CPU. It is very fast, has a name, and there are only a few of them. Memory is in RAM. It is slower and much bigger, and every location has an address.
-8. ⁠MOVZX copies an 8 bit or 16 bit value into the low part of the register and fills the rest with zeros.
-9. ⁠MOV copies between operands of the same size. MOVZX copies a smaller value into a bigger register with zero extension.
-10. ⁠The instruction pointer holds the address of the next instruction to execute. General purpose registers hold the data the CPU is working on right now.
+8. MOVZX copies an 8 bit or 16 bit value into the low part of the register and fills the rest with zeros.
+9. MOV copies between operands of the same size. MOVZX copies a smaller value into a bigger register with zero extension.
+10. The instruction pointer holds the address of the next instruction to execute. General purpose registers hold the data the CPU is working on right now.
