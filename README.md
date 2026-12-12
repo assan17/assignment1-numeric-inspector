@@ -3,7 +3,7 @@
 
 A. Overview
 
-In this assignment 1 I wrote a program called Numeric Data Inspector in sasm in nasm x86-64. The goal is to write the code where I will see how numbers of different sizes are stored in the memory, and how basic arithmetic operations are done with CPU registers. The results of the operations I saw using the SASM debugger, the screenshots are in this repo docs/screenshots/.
+In this assignment 1 I wrote a program called Numeric Data Inspector in sasm in nasm x86-64. The goal is to write the code where I will see how numbers of different sizes are stored in the memory, and how basic arithmetic operations are done with CPU registers. The results of the operations I saw using the SASM debugger.
 The program does:
 1) Declares variable of 4 sizes( byte, word, doubleword, quadword) in . data section and one constant MULTIPLIER.
 2) Loads these variables from memory to the registers through movzx operation for byte and word, and mov operation for doubleword and quadword.
@@ -55,20 +55,36 @@ For data transfer I used MOVZX for the byte and the word, because it copies a sm
 Table:
 
 | Check | Expected | Actual |
-
-| Registers after load | rax = 0x2A, r8 = 0x1234, rcx = 0x12345678, rdx = qword_value, r9 = 125, r10 = 8 |rax = 0x2A, r8 = 0x1234, rcx = 0x12345678, rdx = qword_value, r9 = 125, r10 = 8 |
-
+|---|---|---|
+| Registers after load | rax = 0x2A, r8 = 0x1234, rcx = 0x12345678, rdx = qword_value, r9 = 125, r10 = 8 | rax = 0x2A, r8 = 0x1234, rcx = 0x12345678, rdx = qword_value, r9 = 125, r10 = 8 |
 | add_result | 133 | 133 |
-
 | sub_result | 117 | 117 |
-
 | mul_result | 1000 | 1000 |
-
 | div_quotient | 15 | 15 |
-
 | div_remainder | 5 | 5 |
-
 | signed_result | -29 | -29 |
+
+Screenshots:
+
+1. Registers after loading the values
+
+![Registers after load](docs/screenshots/01_registers_loaded.png)
+
+2. Values stored in memory
+
+![Memory stored](docs/screenshots/02_memory_stored.png)
+
+3. Results of the arithmetic operations
+
+![Arithmetic results](docs/screenshots/03_arithmetic_results.png)
+
+4. Quotient and remainder after division
+
+![Division](docs/screenshots/04_division.png)
+
+5. Negative result -29
+
+![Negative result](docs/screenshots/05_negative_result.png)
 
 E. Instructions to Assemble and Run
 
@@ -78,16 +94,16 @@ F. Reflection:
 
 Before this I only wrote C++ for competitive programming, where a + b is one line. But in assembly I needed to write every step by hand. Load the value from memory to register, do the operation, and store the result back. It showed me that every instruction moves data between registers and memory.
 
-The hardest part for me was to understand how the division works. In C++ I just wrote a/b for the division, or a%b for the remainder. But in assembly division concatenates rdx:rax, and divides it by rbx. rdx will be the remainder, rax will be the quotient. Before the division we should make rdx equal to 0. It also suprised me, how complex is the operation of the division in the low level languages. Assembly code is much longer than C++, but it teaches how we manage the memory.
+The hardest part for me was to understand how the division works. In C++ I just wrote a/b for the division, or a%b for the remainder. But in assembly division concatenates rdx:rax, and divides it by r11 in my code. rdx will be the remainder, rax will be the quotient. Before the division we should make rdx equal to 0. It also suprised me, how complex is the operation of the division in the low level languages. Assembly code is much longer than C++, but it teaches how we manage the memory.
 
 Answers to the questions:
 
 1. Binary, decimal and hexadecimal are three ways to write the same number, with base 2, 10 and 16. Decimal uses digits 0-9 and is what people use. Binary uses only 0 and 1, Hex uses 0-9 and A-F (A = 10 … F = 15).
 2. To get binary, divide by 2 and read the remainders from bottom to top: 42 / 2 = 21, remainder 0. 21 / 2 = 10, remainder 1. 10 / 2 = 5, remainder 0. 5 / 2 = 2, remainder 1. 2 / 2 = 1, remainder 0. 1 / 2 = 0, remainder 1. Reading from the bottom gives 101010, it is 0010 1010 as a full byte. To get hex, split the bits into groups of 4: 0010 = 2 and 1010 = A, so 42 = 0x2A.
-3. ⁠A byte is 8 bits (db), a word is 16 bits (dw), a doubleword is 32 bits (dd) and a quadword is 64 bits (dq). 
+3. ⁠A byte is 8 bits (db), a word is 16 bits (dw), a doubleword is 32 bits (dd) and a quadword is 64 bits (dq).
 4. ⁠Unsigned numbers can only be 0 or positive, and all bits are used for the value. With 64 bits the range is 0 to 2^64 - 1. Signed numbers can also be negative, the highest bit shows the sign (1 means negative), and the 64-bit range is -2^63 to 2^63 - 1.
 5. ⁠In two's complement flip all the bits and add 1. For example, 3 is 0011, after flipping the bits it is 1100, after adding one is 1101. 1101 is -3 in two’s complement.
-6. ⁠Little-endian means the lowest byte is stored at the lowest address, so 0x1234 is stored as 34 12. It is used because the low part of a number is then always at its start address, whatever size we read. 
+6. ⁠Little-endian means the lowest byte is stored at the lowest address, so 0x1234 is stored as 34 12. It is used because the low part of a number is then always at its start address, whatever size we read.
 7. ⁠A register is inside the CPU. It is very fast, has a name, and there are only a few of them. Memory is in RAM. It is slower and much bigger, and every location has an address.
 8. ⁠MOVZX copies an 8 bit or 16 bit value into the low part of the register and fills the rest with zeros.
 9. ⁠MOV copies between operands of the same size. MOVZX copies a smaller value into a bigger register with zero extension.
