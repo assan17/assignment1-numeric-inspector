@@ -108,3 +108,4 @@ Answers to the questions:
 8. MOVZX copies an 8 bit or 16 bit value into the low part of the register and fills the rest with zeros.
 9. MOV copies between operands of the same size. MOVZX copies a smaller value into a bigger register with zero extension.
 10. The instruction pointer holds the address of the next instruction to execute. General purpose registers hold the data the CPU is working on right now.
+
